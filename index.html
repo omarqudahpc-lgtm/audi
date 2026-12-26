@@ -1515,6 +1515,90 @@
     }
 
     /* =====================================================================
+       DETAIL MACRO PLATES (Blender local renders)
+       ===================================================================== */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+
+    .detail-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      border-radius: 18px;
+      min-height: 460px;
+      background: #0a0d13;
+    }
+
+    .detail-card--wheel { grid-column: span 7; }
+    .detail-card--front { grid-column: span 5; }
+
+    .detail-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1.2s var(--ease-out-expo);
+    }
+
+    .detail-card:hover img { transform: scale(1.05); }
+
+    .detail-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(6, 7, 10, 0) 42%, rgba(6, 7, 10, 0.88) 100%);
+      pointer-events: none;
+    }
+
+    .detail-card__content {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 2;
+      padding: 28px;
+    }
+
+    .detail-card__tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #7cc8ff;
+      margin-bottom: 10px;
+    }
+
+    .detail-card__tag--red { color: #ff6e7e; }
+
+    .detail-card__title {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 2.4vw, 34px);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin: 0 0 10px;
+      color: var(--titanium);
+    }
+
+    .detail-card__desc {
+      margin: 0;
+      color: rgba(245, 247, 250, 0.82);
+      font-size: 14.5px;
+      line-height: 1.58;
+      max-width: 52ch;
+    }
+
+    @media (max-width: 900px) {
+      .detail-card--wheel,
+      .detail-card--front { grid-column: span 12; min-height: 330px; }
+    }
+
+    /* =====================================================================
        SECTION 7: HIGHLIGHTS & MEDIA CENTER (Cursor-Following Preview)
        ===================================================================== */
     .media-list {
@@ -2027,6 +2111,7 @@
       <a href="#studio" class="nav__link" data-i18n="navStudio">360° Studio</a>
       <a href="#anatomy" class="nav__link" data-i18n="navForm">Design</a>
       <a href="#models" class="nav__link" data-i18n="navModels">Models</a>
+      <a href="#details" class="nav__link" data-i18n="navDetails">Details</a>
       <a href="#world" class="nav__link" data-i18n="navWorld">World of Audi</a>
       <a href="#media" class="nav__link" data-i18n="navMedia">Media</a>
     </nav>
@@ -2051,6 +2136,7 @@
     <a href="#studio" data-i18n="navStudio">360° Studio</a>
     <a href="#anatomy" data-i18n="navForm">Design</a>
     <a href="#models" data-i18n="navModels">Models</a>
+    <a href="#details" data-i18n="navDetails">Details</a>
     <a href="#world" data-i18n="navWorld">World of Audi</a>
     <a href="#media" data-i18n="navMedia">Media</a>
   </div>
@@ -2229,6 +2315,46 @@
               <span class="plate-card__idx">03 / OVERHEAD</span>
               <h3 class="plate-card__title" data-i18n="plate3Title">Tapered Teardrop</h3>
               <p class="plate-card__desc" data-i18n="plate3Desc">From above, the cabin narrows sharply between muscular shoulders — classic Quattro geometry re-engineered for the electric era.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         DETAIL MACRO PLATES (Blender local renders)
+         ================================================================= -->
+    <section class="section section--obsidian" id="details" aria-label="Blender macro detail plates">
+      <div class="container">
+        <div class="section-head reveal-fade">
+          <div>
+            <span class="eyebrow eyebrow--ice" data-i18n="detailsEyebrow">Blender Macro Plates · Rendered Locally</span>
+            <h2 class="display-title">
+              <span class="reveal-line"><span data-i18n="detailsTitle">Details in</span></span>
+              <span class="reveal-line reveal-delay-1"><span data-i18n="detailsTitle2">the Light.</span></span>
+            </h2>
+          </div>
+          <p class="section-lead" data-i18n="detailsLead">
+            Fresh from the Ingolstadt dark studio — macro studies rendered locally in Blender 5.3. Machine-finished wheels, exposed carbon-ceramic brakes, and the illuminated four rings up close.
+          </p>
+        </div>
+
+        <div class="detail-grid">
+          <article class="detail-card detail-card--wheel tilt-card reveal-fade" data-cursor="hover">
+            <img src="assets/ai_wheel.jpg" alt="Macro studio shot of the Audi e-tron RS GT front wheel with gunmetal rim and red brake caliper under the matrix LED headlight" loading="lazy" />
+            <div class="detail-card__content">
+              <span class="detail-card__tag detail-card__tag--red">01 — Wheel &amp; Brake</span>
+              <h3 class="detail-card__title" data-i18n="detail1Title">Machined in Darkness</h3>
+              <p class="detail-card__desc" data-i18n="detail1Desc">Gunmetal aero wheels wrapped around cross-drilled carbon-ceramic discs and crimson RS calipers — hardware hidden in shadow until the light catches every machined edge.</p>
+            </div>
+          </article>
+
+          <article class="detail-card detail-card--front tilt-card reveal-fade reveal-delay-1" data-cursor="hover">
+            <img src="assets/ai_front.jpg" alt="Close front three-quarter studio shot of the Audi e-tron RS GT showing the illuminated four rings and matrix LED headlights" loading="lazy" />
+            <div class="detail-card__content">
+              <span class="detail-card__tag">02 — Front Fascia</span>
+              <h3 class="detail-card__title" data-i18n="detail2Title">The Rings, Up Close</h3>
+              <p class="detail-card__desc" data-i18n="detail2Desc">The illuminated four rings hover over the closed e-tron grille panel, flanked by the matrix LED signature and sculpted cooling intakes.</p>
             </div>
           </article>
         </div>
@@ -2754,6 +2880,15 @@
           anatomyTitle: 'Form Follows',
           anatomyTitle2: 'Velocity.',
           anatomyLead: 'Select any studio plate to inspect the Daytona Titanium Metallic surfaces, low-slung wheelbase proportions, and signature crimson light architecture.',
+          navDetails: 'Details',
+          detailsEyebrow: 'Blender Macro Plates · Rendered Locally',
+          detailsTitle: 'Details in',
+          detailsTitle2: 'the Light.',
+          detailsLead: 'Fresh from the Ingolstadt dark studio — macro studies rendered locally in Blender 5.3. Machine-finished wheels, exposed carbon-ceramic brakes, and the illuminated four rings up close.',
+          detail1Title: 'Machined in Darkness',
+          detail1Desc: 'Gunmetal aero wheels wrapped around cross-drilled carbon-ceramic discs and crimson RS calipers — hardware hidden in shadow until the light catches every machined edge.',
+          detail2Title: 'The Rings, Up Close',
+          detail2Desc: 'The illuminated four rings hover over the closed e-tron grille panel, flanked by the matrix LED signature and sculpted cooling intakes.',
           modelsEyebrow: '2026 Portfolio',
           modelsTitle: 'Models &',
           modelsTitle2: 'Concepts.',
@@ -2800,6 +2935,15 @@
           anatomyTitle: 'Form folgt',
           anatomyTitle2: 'Dynamik.',
           anatomyLead: 'Wählen Sie eine Studioansicht, um Daytona Titan Metallic, Proportionen und die rote Lichtsignatur zu erkunden.',
+          navDetails: 'Details',
+          detailsEyebrow: 'Blender Makroplatten · Lokal gerendert',
+          detailsTitle: 'Details im',
+          detailsTitle2: 'Licht.',
+          detailsLead: 'Frisch aus dem dunklen Ingolstadt-Studio — Makrostudien, lokal in Blender 5.3 gerendert. Gefräste Räder, offenliegende Carbon-Keramik-Bremsen und die beleuchteten vier Ringe aus der Nähe.',
+          detail1Title: 'Im Dunkeln gefräst',
+          detail1Desc: 'Gunmetal Aero-Räder um gelochte Carbon-Keramik-Scheiben und rote RS-Bremssättel — Hardware im Schatten, bis das Licht jede gefräste Kante trifft.',
+          detail2Title: 'Die Ringe, nah',
+          detail2Desc: 'Die beleuchteten vier Ringe über der geschlossenen e-tron Front, flankiert von der Matrix-LED-Signatur und skulptierten Lufteinlässen.',
           modelsEyebrow: 'Portfolio 2026',
           modelsTitle: 'Modelle &',
           modelsTitle2: 'Konzepte.',
